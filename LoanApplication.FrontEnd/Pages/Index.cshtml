@@ -1,0 +1,36 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Search Loans";
+}
+
+<div class="text-center">
+    <form asp-page="Loans" method="get">
+        <a asp-page="./AddUser" class="btn btn-primary mt-3">Create New User</a>
+        <a asp-page="./CreateLoan" class="btn btn-primary mt-3">Apply for a New Loan</a>
+        <h1 class="display-4">Find Your Loans</h1>
+
+        <div class="mb-3">
+            <label for="userIdInput" class="form-label">User</label>
+            <select asp-for="LoanForm.UserId" id="userIdDropdown" class="form-select"
+                    asp-items="Model.UserOptions" onchange="updateSearchLink()">
+            </select>
+            <span asp-validation-for="LoanForm.UserId" class="text-danger"></span>
+        </div>
+        <a id="searchLink" href="#" class="btn btn-primary mt-3">Search</a>
+    </form>
+</div>
+
+
+@section Scripts {
+    <script>
+        function updateSearchLink() {
+            var userId = document.getElementById("userIdDropdown").value;
+            var searchLink = document.getElementById("searchLink");
+            searchLink.href = "/UserLoans?UserId=" + userId;
+        }
+
+        // Call the function on page load to set the initial link href
+        window.onload = updateSearchLink;
+    </script>
+}

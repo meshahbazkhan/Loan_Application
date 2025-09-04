@@ -1,0 +1,43 @@
+@page
+@model LoansModel
+@{
+    ViewData["Title"] = "User Loans";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Loans for User ID: @(Request.Query["userId"])</h1>
+
+    @if (!Model.UserLoans.Any())
+    {
+        <div class="alert alert-info" role="alert">
+            No loans found for this user.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped mt-4">
+            <thead>
+            <tr>
+                <th>Loan ID</th>
+                <th>Amount</th>
+                <th>Annual Interest Rate</th>
+                <th>Loan Term (Years)</th>
+                <th>Payment Frequency</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var loan in Model.UserLoans)
+            {
+                <tr>
+                    <td>@loan.LoanId</td>
+                    <td>@loan.Amount.ToString("C")</td>
+                    <td>@loan.AnnualInterestRate.ToString("P")</td>
+                    <td>@loan.LoanTerm</td>
+                    <td>@loan.PaymentFrequency</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+    <a asp-page="./Index" class="btn btn-secondary mt-3">Back to Search</a>
+</div>
